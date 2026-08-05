@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Mathematics Test - Polygons</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- MathJax Configuration -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Single Straight-Line Question Style stretched across full width */
+        .straight-line-question {
+            white-space: nowrap !important;
+            overflow-x: auto !important;
+            display: block !important;
+            width: 100% !important;
+            box-sizing: border-box !important;
+            padding-bottom: 6px !important;
+        }
+        .straight-line-question *, 
+        .straight-line-question mjx-container, 
+        .straight-line-question mjx-math, 
+        .straight-line-question span {
+            white-space: nowrap !important;
+            display: inline-block !important;
+            vertical-align: middle !important;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between antialiased">
+
+    <header class="bg-slate-900 text-white shadow-md border-b-4 border-emerald-500 py-4 px-6 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="bg-emerald-500 text-slate-900 p-2 rounded-xl font-bold text-xl flex items-center justify-center shadow-lg">
+                    <i class="fa-solid fa-draw-polygon text-lg text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-md md:text-lg font-extrabold tracking-tight">GCSE Mathematics Test</h1>
+                    <p class="text-xs text-slate-400 font-medium">Topic: Polygons (Interior & Exterior Angles, Tessellation, Diagonals & Proofs)</p>
+                </div>
+            </div>
+            
+            <!-- Live Timer Bar -->
+            <div id="live-info-bar" class="flex items-center space-x-4 md:space-x-6">
+                <div id="timer-box" class="flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300">
+                    <i id="timer-icon" class="fa-regular fa-clock text-emerald-400 text-lg"></i>
+                    <span id="timer-text" class="font-mono font-bold text-sm md:text-lg text-emerald-400">15:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-4 md:p-6 space-y-6">
+        
+        <!-- Results Diagnostic Suite (Appears after test submission) -->
+        <section id="results-screen" class="hidden space-y-6">
+            <!-- Diagnostic Report Certificate -->
+            <div class="bg-slate-900 rounded-3xl text-white shadow-xl border border-slate-800 overflow-hidden relative">
+                <div class="absolute -right-12 -top-12 text-slate-800 text-9xl opacity-20 pointer-events-none transform rotate-12">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                
+                <div class="p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+                    <!-- Score Display -->
+                    <div class="lg:col-span-4 flex flex-col items-center justify-center text-center">
+                        <div class="relative w-36 h-36 flex items-center justify-center bg-slate-800 rounded-full border-4 border-emerald-500 shadow-inner">
+                            <div class="text-center">
+                                <span id="final-marks-display" class="text-3xl md:text-4xl font-black text-emerald-400">0/10</span>
+                                <p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest mt-0.5">Marks Scored</p>
+                                <span id="final-percentage-display" class="text-[10px] font-bold text-white bg-slate-700 px-2 py-0.5 rounded-full mt-1.5 inline-block">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Grade Outcome -->
+                    <div class="lg:col-span-5 space-y-2 text-center lg:text-left">
+                        <span class="text-[10px] font-extrabold tracking-widest text-emerald-400 uppercase">Assessment Completed</span>
+                        <h2 class="text-xl md:text-2xl font-black text-white">Your Certificate of Outcome</h2>
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 mt-1">
+                            <div id="grade-badge" class="px-5 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-black text-xl rounded-xl shadow-md border border-emerald-500 flex items-center justify-center min-w-[100px] tracking-wide">
+                                GRADE U
+                            </div>
+                            <div class="text-xs text-slate-300 text-center sm:text-left">
+                                <p class="text-[10px] text-slate-400">Date: <span id="cert-exam-date">---</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Diagnostics Metrics -->
+                    <div class="lg:col-span-3 bg-slate-800/80 p-4 rounded-xl border border-slate-700/60 space-y-2.5">
+                        <h4 class="text-[10px] font-extrabold text-slate-400 tracking-wider uppercase">Exam Statistics</h4>
+                        <div class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Correct Qs</span>
+                                <span id="stat-correct-count" class="font-extrabold text-emerald-400 text-xs">0 / 10</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Time Taken</span>
+                                <span id="stat-time-taken" class="font-extrabold text-amber-400 text-xs">0m 0s</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Non-Calculator</span>
+                                <span id="stat-sub-noncalc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                            <div class="bg-slate-900/60 p-2 rounded-lg border border-slate-700/30">
+                                <span class="text-slate-400 block mb-0.5">Calculator</span>
+                                <span id="stat-sub-calc" class="font-extrabold text-white text-xs">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Examiner's Diagnostic Report Section -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="bg-slate-50 px-5 py-4 border-b border-slate-200 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <span class="text-slate-500"><i class="fa-solid fa-pen-nib text-sm"></i></span>
+                        <h3 class="font-black text-slate-800 uppercase tracking-tight text-xs">GCSE Examiner's Diagnostic Analysis</h3>
+                    </div>
+                    <span class="text-[9px] bg-slate-200 text-slate-600 px-2.5 py-1 rounded font-extrabold uppercase">Feedback Report</span>
+                </div>
+                
+                <div class="p-6 space-y-6">
+                    <div class="border-l-4 border-emerald-500 pl-4 py-0.5">
+                        <h4 class="font-extrabold text-slate-800 text-sm">Examiner's Assessment Summary</h4>
+                        <p id="examiner-summary-text" class="text-slate-600 text-xs leading-relaxed mt-1">
+                            <!-- Dynamic summary text -->
+                        </p>
+                    </div>
+
+                    <!-- Strengths and Weaknesses -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-100">
+                            <h4 class="font-black text-emerald-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-emerald-100 text-emerald-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-check"></i></span>
+                                Core Strengths Identified
+                            </h4>
+                            <ul id="examiner-strengths-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic strengths list -->
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-100">
+                            <h4 class="font-black text-amber-800 text-xs flex items-center gap-2 uppercase tracking-wide">
+                                <span class="bg-amber-100 text-amber-600 p-1 rounded-md text-[10px]"><i class="fa-solid fa-circle-exclamation"></i></span>
+                                Targets for Improvement
+                            </h4>
+                            <ul id="examiner-improvements-list" class="mt-3 text-xs space-y-2 text-slate-700 list-disc pl-4 font-medium">
+                                <!-- Dynamic improvement list -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Restart Test Button -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-4 border border-slate-800 flex flex-col sm:flex-row justify-between items-center gap-3">
+                        <div>
+                            <h4 class="font-bold text-xs text-emerald-400">Aiming for Grade 9 Mastery?</h4>
+                            <p class="text-[10px] text-slate-300 mt-0.5">Retake this assessment to consolidate interior angle formulas, exterior angle sums, tessellation vertex rules, and diagonal angle geometry.</p>
+                        </div>
+                        <button id="retake-test-btn" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-4 py-2.5 rounded-xl transition duration-200 whitespace-nowrap">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Retake Examination
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            
+            <!-- LEFT COLUMN: Navigation Map & Reference Sidebar -->
+            <aside class="lg:col-span-4 space-y-6 flex flex-col lg:sticky lg:top-24 h-fit">
+                
+                <!-- Exam Navigator Card -->
+                <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                        <span class="text-xs font-black text-slate-700 uppercase tracking-wider">Scroll Navigation Map</span>
+                        <span id="answered-badge" class="bg-emerald-50 text-emerald-700 text-xs px-2.5 py-1 rounded-full font-extrabold">0 / 10 Done</span>
+                    </div>
+
+                    <!-- Progress bar -->
+                    <div class="w-full bg-slate-100 rounded-full h-2">
+                        <div id="exam-progress-bar" class="bg-emerald-500 h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Question Grid Map -->
+                    <div class="grid grid-cols-5 gap-2" id="navigator-grid">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+
+                    <!-- Navigator Legend -->
+                    <div class="pt-2 border-t border-slate-100 flex flex-wrap gap-y-2 justify-between text-[10px] text-slate-500 font-bold">
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-slate-100 border border-slate-300 inline-block"></span> Unseen</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-amber-400 inline-block"></span> Flagged</span>
+                        <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded bg-emerald-600 inline-block"></span> Complete</span>
+                    </div>
+                </section>
+
+                <!-- Grade Boundaries Info Box -->
+                <section class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                    <button id="toggle-boundaries-btn" class="w-full bg-slate-50 px-4 py-3 text-left font-black text-slate-700 flex justify-between items-center hover:bg-slate-100 transition">
+                        <span class="text-xs uppercase tracking-wider"><i class="fa-solid fa-circle-info mr-2 text-emerald-600"></i>Official Grade Boundaries</span>
+                        <i id="boundaries-icon" class="fa-solid fa-chevron-down text-slate-500 text-xs transition-transform duration-200"></i>
+                    </button>
+                    <div id="boundaries-table" class="hidden p-4 bg-slate-50 grid grid-cols-5 gap-1.5 text-center text-[10px] font-bold border-t border-slate-100">
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&lt;15%<br><span class="text-xs font-black text-red-600">U</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">15-20%<br><span class="text-xs font-black text-orange-600">1</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">20-30%<br><span class="text-xs font-black text-amber-600">2</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">30-40%<br><span class="text-xs font-black text-yellow-600">3</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">40-50%<br><span class="text-xs font-black text-emerald-500">4</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">50-55%<br><span class="text-xs font-black text-emerald-600">5</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">55-65%<br><span class="text-xs font-black text-teal-600">6</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">65-75%<br><span class="text-xs font-black text-blue-600">7</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">75-80%<br><span class="text-xs font-black text-indigo-600">8</span></div>
+                        <div class="p-1.5 bg-white border border-slate-200 rounded text-slate-800">&gt;80%<br><span class="text-xs font-black text-purple-700">9</span></div>
+                    </div>
+                </section>
+
+                <!-- Polygons Geometry Essential Rules Cheat Sheet -->
+                <section class="bg-slate-900 text-slate-300 rounded-2xl p-5 border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                        <h4 class="font-extrabold text-white text-xs uppercase tracking-wider flex items-center gap-2">
+                            <i class="fa-solid fa-book-bookmark text-emerald-400"></i>
+                            Polygon Formulas & Rules
+                        </h4>
+                        <span class="text-[9px] bg-emerald-500/20 text-emerald-300 font-extrabold px-2 py-0.5 rounded-md border border-emerald-500/30">Quick Guide</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-1 text-emerald-400 text-xs"></i> Interior & Exterior Angles
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Sum of Interior Angles:</strong> \((n - 2) \times 180^\circ\).</p>
+                                <p><strong>Sum of Exterior Angles:</strong> Always \(360^\circ\).</p>
+                                <p><strong>Interior + Exterior Angle:</strong> \(= 180^\circ\) (straight line).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-2 text-teal-400 text-xs"></i> Regular Polygon Rules
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p><strong>Exterior Angle:</strong> \(E = \frac{360^\circ}{n}\).</p>
+                                <p><strong>Number of Sides:</strong> \(n = \frac{360^\circ}{E}\).</p>
+                                <p><strong>Interior Angle:</strong> \(I = 180^\circ - E = \frac{(n-2) \times 180^\circ}{n}\).</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/90 rounded-xl p-3 border border-slate-700/80 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="font-bold text-white text-xs flex items-center gap-1.5">
+                                    <i class="fa-solid fa-3 text-amber-400 text-xs"></i> Tessellation & Diagonals
+                                </span>
+                            </div>
+                            <div class="text-[10px] text-slate-400 space-y-1 leading-tight">
+                                <p>Polygons fit around a point without gaps if interior angles sum to \(360^\circ\).</p>
+                                <p>Diagonals in regular polygons form isosceles triangles with equal sides.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </aside>
+
+            <!-- RIGHT COLUMN: Questions and Action Banner -->
+            <article class="lg:col-span-8 space-y-6">
+                
+                <!-- Dynamic Questions Container -->
+                <div id="questions-list-container" class="space-y-6">
+                    <!-- Loaded dynamically via JS -->
+                </div>
+
+                <!-- Test Finalization Area -->
+                <div id="submit-action-banner" class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-slate-100 p-6 rounded-2xl border border-slate-200">
+                    <div>
+                        <h4 class="font-black text-slate-800 text-sm">Finished checking all questions?</h4>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Double check flagged or skipped questions using the map on the left before submitting.</p>
+                    </div>
+                    <button id="submit-exam-btn" class="w-full sm:w-auto px-8 py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl transition flex items-center justify-center gap-2 shadow-md shadow-emerald-600/15">
+                        <i class="fa-solid fa-paper-plane"></i> Finalize Paper & Grade
+                    </button>
+                </div>
+            </article>
+
+        </div>
+
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-[10px]">
+        <div class="max-w-7xl mx-auto px-4 space-y-2 font-medium">
+            <p>&copy; STEMATRIX EDUCATION - GCSE MATHEMATICS HIGHER TIER</p>
+        </div>
+    </footer>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl p-5 border border-slate-200 transform transition-all duration-300 ease-out space-y-4" id="modal-content">
+            <div class="flex items-center space-x-3 text-amber-500">
+                <span class="text-2xl"><i class="fa-solid fa-circle-exclamation"></i></span>
+                <h3 id="modal-title" class="text-sm font-black text-slate-900">Confirm Submission</h3>
+            </div>
+            <p id="modal-message" class="text-xs text-slate-600 leading-relaxed">
+                Are you sure you want to finalize your exam? Your responses will be marked immediately according to official GCSE grade boundaries.
+            </p>
+            <div class="flex justify-end space-x-2 pt-1">
+                <button id="modal-cancel-btn" class="px-3 py-2 text-slate-500 font-bold hover:bg-slate-100 rounded-lg text-xs transition">Cancel</button>
+                <button id="modal-confirm-btn" class="px-4 py-2 bg-emerald-600 text-white font-extrabold hover:bg-emerald-700 rounded-lg text-xs transition shadow-md shadow-emerald-600/10">Submit Paper</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // High-Precision Vector SVG Diagrams matching each polygon question
+        const svgDiagrams = {
+            q1: `<svg viewBox="0 0 400 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Shared Vertex at A = (200, 100), Shared Side down to (200, 160) -->
+                <line x1="200" y1="100" x2="200" y2="160" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- Regular Octagon (Left of vertex A) - Interior Angle 135° -->
+                <!-- Side from (200,100) angled at 135° to shared edge -->
+                <polygon points="200,100 200,160 157.6,202.4 97.6,202.4 55.2,160 55.2,100 97.6,57.6 157.6,57.6" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <!-- Regular Hexagon (Right of vertex A) - Interior Angle 120° -->
+                <!-- Side from (200,100) angled at 120° to shared edge -->
+                <polygon points="200,100 200,160 252,190 304,160 304,100 252,70" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <!-- Shared Vertex Marker A -->
+                <circle cx="200" cy="100" r="4" fill="#f43f5e"/>
+                <text x="195" y="90" fill="#ffffff" font-size="12" font-weight="bold">A</text>
+                <!-- Labels for Polygons -->
+                <text x="100" y="130" fill="#34d399" font-size="11" font-weight="bold">Regular Octagon</text>
+                <text x="220" y="130" fill="#38bdf8" font-size="11" font-weight="bold">Regular Hexagon</text>
+                <!-- Angle x Arc at Vertex A between upper side of Octagon and upper side of Hexagon -->
+                <path d="M 170 70 A 40 40 0 0 1 235 82.7" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+                <rect x="180" y="45" width="44" height="18" rx="4" fill="#1e293b" opacity="0.9"/>
+                <text x="184" y="58" fill="#f472b6" font-size="11" font-weight="bold">x = ?</text>
+            </svg>`,
+
+            q2: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Segment of Regular Polygon Corner showing Interior & Exterior Angles -->
+                <polyline points="60,160 160,140 260,60 300,10" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- Dotted extended straight line from vertex (260,60) through ray -->
+                <line x1="260" y1="60" x2="360" y2="-20" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+                <line x1="160" y1="140" x2="330" y2="4" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <!-- Vertex marker at (160, 140) -->
+                <circle cx="160" cy="140" r="4" fill="#10b981"/>
+                <!-- Interior Angle Arc (7 parts = 140°) at (160,140) -->
+                <path d="M 120 148 A 40 40 0 0 1 190 116" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                <rect x="110" y="105" width="80" height="18" rx="4" fill="#1e293b" opacity="0.9"/>
+                <text x="114" y="118" fill="#fbbf24" font-size="11" font-weight="bold">Interior (7x)</text>
+                <!-- Exterior Angle Arc (2 parts = 40°) -->
+                <path d="M 210 100 A 40 40 0 0 1 230 112" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+                <rect x="220" y="115" width="84" height="18" rx="4" fill="#1e293b" opacity="0.9"/>
+                <text x="224" y="128" fill="#f472b6" font-size="11" font-weight="bold">Exterior (2x)</text>
+                <text x="30" y="175" fill="#38bdf8" font-size="11" font-weight="bold">Regular Polygon Segment</text>
+            </svg>`,
+
+            q3: `<svg viewBox="0 0 400 200" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Regular Pentagon ABCDE with A(140,185), B(260,185), C(294,83), D(200,19), E(106,83) -->
+                <polygon points="140,185 260,185 294,83 200,19 106,83" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- Equilateral Triangle ABF inside sharing side AB: A(140,185), B(260,185), F(200,92) -->
+                <polygon points="140,185 260,185 200,92" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                
+                <!-- Vertex Labels -->
+                <text x="122" y="195" fill="#38bdf8" font-size="12" font-weight="bold">A</text>
+                <text x="268" y="195" fill="#38bdf8" font-size="12" font-weight="bold">B</text>
+                <text x="302" y="83" fill="#38bdf8" font-size="12" font-weight="bold">C</text>
+                <text x="195" y="13" fill="#38bdf8" font-size="12" font-weight="bold">D</text>
+                <text x="88" y="83" fill="#38bdf8" font-size="12" font-weight="bold">E</text>
+                <text x="195" y="112" fill="#34d399" font-size="12" font-weight="bold">F</text>
+                
+                <!-- Correctly Placed Angle FBC Arc at Vertex B (between ray BF and ray BC) -->
+                <path d="M 242.5 157.7 A 35 35 0 0 1 270.8 154.7" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+                <rect x="250" y="125" width="72" height="18" rx="4" fill="#1e293b" opacity="0.9"/>
+                <text x="254" y="138" fill="#f472b6" font-size="11" font-weight="bold">∠FBC = ?</text>
+            </svg>`,
+
+            q4: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Irregular Pentagon Vertices: (60,150), (200,170), (340,120), (280,30), (120,40) -->
+                <polygon points="60,150 200,170 340,120 280,30 120,40" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- Angle Labels inside each vertex -->
+                <!-- Vertex 1 (60,150): 2x -->
+                <text x="80" y="140" fill="#fbbf24" font-size="11" font-weight="bold">2x°</text>
+                <!-- Vertex 2 (200,170): (x+35)° -->
+                <text x="175" y="155" fill="#fbbf24" font-size="11" font-weight="bold">(x + 35)°</text>
+                <!-- Vertex 3 (340,120): (3x-20)° -->
+                <text x="270" y="120" fill="#fbbf24" font-size="11" font-weight="bold">(3x - 20)°</text>
+                <!-- Vertex 4 (280,30): (2x+15)° -->
+                <text x="230" y="55" fill="#fbbf24" font-size="11" font-weight="bold">(2x + 15)°</text>
+                <!-- Vertex 5 (120,40): (x+60)° -->
+                <text x="125" y="65" fill="#fbbf24" font-size="11" font-weight="bold">(x + 60)°</text>
+            </svg>`,
+
+            q5: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Regular 20-gon corner vertex segment -->
+                <polyline points="50,150 180,140 310,40" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- Extended straight dashed ray from (180,140) -->
+                <line x1="180" y1="140" x2="330" y2="130" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,4"/>
+                <!-- Interior Angle Arc (162°) -->
+                <path d="M 130 144 A 50 50 0 0 1 230 90" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                <rect x="135" y="95" width="44" height="18" rx="4" fill="#1e293b" opacity="0.9"/>
+                <text x="139" y="108" fill="#fbbf24" font-size="11" font-weight="bold">162°</text>
+                <text x="50" y="30" fill="#38bdf8" font-size="11" font-weight="bold">Regular n-gon Corner</text>
+            </svg>`,
+
+            q6: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Central Vertex P = (200, 100) -->
+                <circle cx="200" cy="100" r="4" fill="#f43f5e"/>
+                <text x="195" y="90" fill="#ffffff" font-size="12" font-weight="bold">P</text>
+                <!-- Square (Interior angle 90°): Bottom Right quadrant -->
+                <polygon points="200,100 280,100 280,180 200,180" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <text x="225" y="145" fill="#34d399" font-size="11" font-weight="bold">Square (90°)</text>
+                <!-- Regular 12-gon segment (Interior angle 150°): Left side -->
+                <polygon points="200,100 200,180 130,160 80,100 130,40 200,100" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+                <text x="110" y="110" fill="#38bdf8" font-size="11" font-weight="bold">12-gon (150°)</text>
+                <!-- Regular n-gon segment (Top Right): Angle = 360 - 240 = 120° -->
+                <polygon points="200,100 280,100 320,30 250,10 200,100" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+                <text x="235" y="55" fill="#f472b6" font-size="11" font-weight="bold">n-gon = ?</text>
+            </svg>`,
+
+            q7: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Regular Decagon Vertices A, B, C, D, E -->
+                <!-- A(50,140), B(120,170), C(200,150), D(250,90), E(230,20) -->
+                <polyline points="50,140 120,170 200,150 250,90 230,20" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- Diagonal AC -->
+                <line x1="50" y1="140" x2="200" y2="150" stroke="#10b981" stroke-width="2.5" stroke-dasharray="4,4"/>
+                <!-- Vertex Labels -->
+                <text x="35" y="145" fill="#38bdf8" font-size="12" font-weight="bold">A</text>
+                <text x="115" y="185" fill="#38bdf8" font-size="12" font-weight="bold">B</text>
+                <text x="205" y="165" fill="#38bdf8" font-size="12" font-weight="bold">C</text>
+                <text x="260" y="95" fill="#38bdf8" font-size="12" font-weight="bold">D</text>
+                <text x="240" y="20" fill="#38bdf8" font-size="12" font-weight="bold">E</text>
+                <!-- Angle ACD Arc at C(200,150) -->
+                <path d="M 160 147 A 40 40 0 0 1 224 114" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+                <rect x="155" y="110" width="76" height="18" rx="4" fill="#1e293b" opacity="0.9"/>
+                <text x="159" y="123" fill="#f472b6" font-size="11" font-weight="bold">∠ACD = ?</text>
+            </svg>`,
+
+            q8: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Comparative Regular Polygons Ext Angle representation -->
+                <!-- Polygon 1 (Decagon: Ext = 36°) -->
+                <g transform="translate(40, 20)">
+                    <polyline points="20,120 100,110 160,50" fill="none" stroke="#0ea5e9" stroke-width="2.5"/>
+                    <line x1="100" y1="110" x2="170" y2="100" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                    <path d="M 140 105 A 40 40 0 0 0 142 68" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                    <text x="30" y="140" fill="#38bdf8" font-size="11" font-weight="bold">Polygon 1 (Sum = 1440°)</text>
+                    <text x="135" y="90" fill="#fbbf24" font-size="10" font-weight="bold">E₁ = 36°</text>
+                </g>
+                <!-- Polygon 2 (20-gon: Ext = 18°) -->
+                <g transform="translate(220, 20)">
+                    <polyline points="20,120 100,110 170,80" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                    <line x1="100" y1="110" x2="170" y2="100" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                    <path d="M 140 105 A 40 40 0 0 0 150 90" fill="none" stroke="#ec4899" stroke-width="2"/>
+                    <text x="30" y="140" fill="#34d399" font-size="11" font-weight="bold">Polygon 2</text>
+                    <text x="135" y="90" fill="#f472b6" font-size="10" font-weight="bold">E₂ = 18°</text>
+                </g>
+            </svg>`,
+
+            q9: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Convex Hexagon with Extended Exterior Rays -->
+                <polygon points="100,140 200,165 300,130 310,50 210,25 110,45" fill="none" stroke="#0ea5e9" stroke-width="2.5"/>
+                <!-- Extended rays -->
+                <line x1="100" y1="140" x2="50" y2="130" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="200" y1="165" x2="250" y2="180" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <line x1="300" y1="130" x2="350" y2="150" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+                <!-- Exterior Angle Labels -->
+                <text x="50" y="120" fill="#fbbf24" font-size="10" font-weight="bold">x°</text>
+                <text x="240" y="170" fill="#fbbf24" font-size="10" font-weight="bold">(x+10)°</text>
+                <text x="315" y="145" fill="#fbbf24" font-size="10" font-weight="bold">(2x-15)°</text>
+                <text x="285" y="40" fill="#fbbf24" font-size="10" font-weight="bold">(x+25)°</text>
+                <text x="175" y="20" fill="#fbbf24" font-size="10" font-weight="bold">(2x+5)°</text>
+                <text x="75" y="40" fill="#fbbf24" font-size="10" font-weight="bold">(x+15)°</text>
+            </svg>`,
+
+            q10: `<svg viewBox="0 0 400 190" class="w-full max-w-md mx-auto rounded-xl bg-slate-900 p-2 border border-slate-800 shadow-inner">
+                <!-- Ghosted full regular 9-sided nonagon outline -->
+                <polygon points="200,173 151.8,155.5 126.1,111.0 135.1,60.5 174.3,27.5 225.7,27.5 264.9,60.5 273.9,111.0 248.2,155.5" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,4"/>
+                <!-- Consecutive active sides A-B, B-C, C-D -->
+                <polyline points="126.1,111.0 151.8,155.5 200,173 248.2,155.5" fill="none" stroke="#0ea5e9" stroke-width="3"/>
+                <!-- Intersecting Diagonals AC and BD -->
+                <line x1="126.1" y1="111.0" x2="200" y2="173" stroke="#10b981" stroke-width="2.5"/>
+                <line x1="151.8" y1="155.5" x2="248.2" y2="155.5" stroke="#10b981" stroke-width="2.5"/>
+                <!-- Intersection Point X -->
+                <circle cx="179.1" cy="155.5" r="4.5" fill="#f43f5e" stroke="#ffffff" stroke-width="1.5"/>
+                <text x="181" y="145" fill="#ffffff" font-size="12" font-weight="bold">X</text>
+                <!-- Vertex Labels -->
+                <text x="108" y="112" fill="#38bdf8" font-size="12" font-weight="bold">A</text>
+                <text x="138" y="172" fill="#38bdf8" font-size="12" font-weight="bold">B</text>
+                <text x="196" y="188" fill="#38bdf8" font-size="12" font-weight="bold">C</text>
+                <text x="254" y="170" fill="#38bdf8" font-size="12" font-weight="bold">D</text>
+                <!-- Target Angle AXB Arc at X -->
+                <path d="M 155.1 155.5 A 24 24 0 0 1 160.7 140.1" fill="none" stroke="#ec4899" stroke-width="2.5"/>
+                <rect x="106" y="125" width="72" height="18" rx="4" fill="#1e293b" opacity="0.95" stroke="#334155"/>
+                <text x="110" y="138" fill="#f472b6" font-size="11" font-weight="bold">∠AXB = ?</text>
+            </svg>`
+        };
+
+        const questions = [
+            {
+                id: 1,
+                topic: "Tessellation & Angles at a Point (Octagon & Hexagon)",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A regular octagon and a regular hexagon share a common vertex \\(A\\) and a side. Calculate the exterior angle \\(x\\) formed between their non-shared sides at vertex \\(A\\).",
+                svgKey: "q1",
+                rawOptions: [
+                    { val: "\\(105^\\circ\\)", isCorrect: true },
+                    { val: "\\(115^\\circ\\)", isCorrect: false },
+                    { val: "\\(95^\\circ\\)", isCorrect: false },
+                    { val: "\\(120^\\circ\\)", isCorrect: false }
+                ],
+                tip: "1. Interior angle of regular octagon \\(= \\frac{(8-2) \\times 180^\\circ}{8} = \\frac{1080^\\circ}{8} = 135^\\circ\\).<br>2. Interior angle of regular hexagon \\(= \\frac{(6-2) \\times 180^\\circ}{6} = \\frac{720^\\circ}{6} = 120^\\circ\\).<br>3. Angles around point \\(A\\) sum to \\(360^\\circ\\): \\(x = 360^\\circ - (135^\\circ + 120^\\circ) = 360^\\circ - 255^\\circ = 105^\\circ\\)."
+            },
+            {
+                id: 2,
+                topic: "Ratio of Interior to Exterior Angle of a Regular Polygon",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "The ratio of the interior angle to the exterior angle of a regular polygon is \\(7 : 2\\). Calculate the total number of sides of this polygon.",
+                svgKey: "q2",
+                rawOptions: [
+                    { val: "\\(9\\text{ sides}\\)", isCorrect: true },
+                    { val: "\\(8\\text{ sides}\\)", isCorrect: false },
+                    { val: "\\(10\\text{ sides}\\)", isCorrect: false },
+                    { val: "\\(12\\text{ sides}\\)", isCorrect: false }
+                ],
+                tip: "Interior angle + Exterior angle \\(= 180^\\circ\\) (straight line).<br>Total ratio parts \\(= 7 + 2 = 9\\) parts.<br>One part \\(= \\frac{180^\\circ}{9} = 20^\\circ\\).<br>Exterior angle \\(= 2 \\times 20^\\circ = 40^\\circ\\).<br>Number of sides \\(n = \\frac{360^\\circ}{40^\\circ} = 9\\) sides."
+            },
+            {
+                id: 3,
+                topic: "Combined Regular Pentagon & Equilateral Triangle Geometry",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "\\(ABCDE\\) is a regular pentagon. An equilateral triangle \\(ABF\\) is drawn inside the pentagon sharing side \\(AB\\). Calculate the size of angle \\(\\angle FBC\\).",
+                svgKey: "q3",
+                rawOptions: [
+                    { val: "\\(48^\\circ\\)", isCorrect: true },
+                    { val: "\\(54^\\circ\\)", isCorrect: false },
+                    { val: "\\(42^\\circ\\)", isCorrect: false },
+                    { val: "\\(36^\\circ\\)", isCorrect: false }
+                ],
+                tip: "1. Interior angle of regular pentagon \\(\\angle ABC = \\frac{(5-2) \\times 180^\\circ}{5} = 108^\\circ\\).<br>2. Angle of equilateral triangle \\(\\angle ABF = 60^\\circ\\).<br>3. \\(\\angle FBC = \\angle ABC - \\angle ABF = 108^\\circ - 60^\\circ = 48^\\circ\\)."
+            },
+            {
+                id: 4,
+                topic: "Irregular Pentagon Algebraic Interior Angle Sum",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "An irregular pentagon has interior angles \\(2x^\\circ\\), \\((x + 35)^\\circ\\), \\((3x - 20)^\\circ\\), \\((2x + 15)^\\circ\\), and \\((x + 60)^\\circ\\). Calculate the value of \\(x\\).",
+                svgKey: "q4",
+                rawOptions: [
+                    { val: "\\(x = 50^\\circ\\)", isCorrect: true },
+                    { val: "\\(x = 45^\\circ\\)", isCorrect: false },
+                    { val: "\\(x = 55^\\circ\\)", isCorrect: false },
+                    { val: "\\(x = 40^\\circ\\)", isCorrect: false }
+                ],
+                tip: "Sum of interior angles of a pentagon \\(= (5-2) \\times 180^\\circ = 540^\\circ\\).<br>\\(2x + (x+35) + (3x-20) + (2x+15) + (x+60) = 540\\).<br>\\(9x + 90 = 540 \\implies 9x = 450 \\implies x = 50^\\circ\\)."
+            },
+            {
+                id: 5,
+                topic: "Number of Sides from Regular Polygon Interior Angle",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "A regular polygon has an interior angle of \\(162^\\circ\\). Calculate the number of sides of the polygon.",
+                svgKey: "q5",
+                rawOptions: [
+                    { val: "\\(20\\text{ sides}\\)", isCorrect: true },
+                    { val: "\\(18\\text{ sides}\\)", isCorrect: false },
+                    { val: "\\(24\\text{ sides}\\)", isCorrect: false },
+                    { val: "\\(15\\text{ sides}\\)", isCorrect: false }
+                ],
+                tip: "Exterior angle \\(= 180^\\circ - 162^\\circ = 18^\\circ\\).<br>Number of sides \\(n = \\frac{360^\\circ}{\\text{Exterior Angle}} = \\frac{360^\\circ}{18^\\circ} = 20\\) sides."
+            },
+            {
+                id: 6,
+                topic: "Polygon Tiling around a Point (Hexagon, Dodecagon & Square)",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "A regular \\(n\\)-sided polygon, a regular 12-sided polygon (dodecagon), and a square meet at a single vertex \\(P\\) without gaps. Find the value of \\(n\\).",
+                svgKey: "q6",
+                rawOptions: [
+                    { val: "\\(n = 6\\)", isCorrect: true },
+                    { val: "\\(n = 8\\)", isCorrect: false },
+                    { val: "\\(n = 5\\)", isCorrect: false },
+                    { val: "\\(n = 10\\)", isCorrect: false }
+                ],
+                tip: "1. Square interior angle \\(= 90^\\circ\\).<br>2. Dodecagon interior angle \\(= \\frac{(12-2) \\times 180^\\circ}{12} = 150^\\circ\\).<br>3. Interior angle of regular \\(n\\)-gon \\(= 360^\\circ - (90^\\circ + 150^\\circ) = 360^\\circ - 240^\\circ = 120^\\circ\\).<br>4. Exterior angle \\(= 180^\\circ - 120^\\circ = 60^\\circ \\implies n = \\frac{360^\\circ}{60^\\circ} = 6\\) sides (Hexagon)."
+            },
+            {
+                id: 7,
+                topic: "Regular Decagon Diagonal Isosceles Triangle Angle",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "\\(A, B, C, D, E\\) are consecutive vertices of a regular 10-sided polygon (decagon). Calculate the size of angle \\(\\angle ACD\\).",
+                svgKey: "q7",
+                rawOptions: [
+                    { val: "\\(126^\\circ\\)", isCorrect: true },
+                    { val: "\\(118^\\circ\\)", isCorrect: false },
+                    { val: "\\(132^\\circ\\)", isCorrect: false },
+                    { val: "\\(108^\\circ\\)", isCorrect: false }
+                ],
+                tip: "1. Interior angle of regular decagon \\(= \\frac{(10-2) \\times 180^\\circ}{10} = 144^\\circ\\).<br>2. In \\(\\triangle ABC\\), \\(AB = BC\\), so it is isosceles: \\(\\angle BCA = \\frac{180^\\circ - 144^\\circ}{2} = 18^\\circ\\).<br>3. \\(\\angle BCD = 144^\\circ\\).<br>4. \\(\\angle ACD = \\angle BCD - \\angle BCA = 144^\\circ - 18^\\circ = 126^\\circ\\)."
+            },
+            {
+                id: 8,
+                topic: "Interior Angle Sum & Multi-Polygon Exterior Angle Comparison",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "The sum of interior angles of a regular polygon is \\(1440^\\circ\\). If a second regular polygon has an exterior angle equal to half the exterior angle of the first polygon, how many sides does the second polygon have?",
+                svgKey: "q8",
+                rawOptions: [
+                    { val: "\\(20\\text{ sides}\\)", isCorrect: true },
+                    { val: "\\(16\\text{ sides}\\)", isCorrect: false },
+                    { val: "\\(24\\text{ sides}\\)", isCorrect: false },
+                    { val: "\\(12\\text{ sides}\\)", isCorrect: false }
+                ],
+                tip: "1. First polygon: \\((n-2) \\times 180^\\circ = 1440^\\circ \\implies n-2 = 8 \\implies n = 10\\) sides.<br>2. Exterior angle of 10-gon \\(= \\frac{360^\\circ}{10} = 36^\\circ\\).<br>3. Exterior angle of second polygon \\(= \\frac{36^\\circ}{2} = 18^\\circ\\).<br>4. Number of sides of second polygon \\(= \\frac{360^\\circ}{18^\\circ} = 20\\) sides."
+            },
+            {
+                id: 9,
+                topic: "Convex Hexagon Exterior Angles Sum & Largest Interior Angle",
+                calculator: true,
+                tag: "Calculator Allowed",
+                marks: 1,
+                text: "The exterior angles of a convex hexagon are \\(x^\\circ, (x + 10)^\\circ, (2x - 15)^\\circ, (x + 25)^\\circ, (2x + 5)^\\circ\\), and \\((x + 15)^\\circ\\). Calculate the largest interior angle of the hexagon.",
+                svgKey: "q9",
+                rawOptions: [
+                    { val: "\\(140^\\circ\\)", isCorrect: true },
+                    { val: "\\(130^\\circ\\)", isCorrect: false },
+                    { val: "\\(145^\\circ\\)", isCorrect: false },
+                    { val: "\\(125^\\circ\\)", isCorrect: false }
+                ],
+                tip: "1. Sum of exterior angles \\(= 360^\\circ\\).<br>\\(x + (x+10) + (2x-15) + (x+25) + (2x+5) + (x+15) = 360\\).<br>\\(8x + 40 = 360 \\implies 8x = 320 \\implies x = 40^\\circ\\).<br>2. Smallest exterior angle produces the largest interior angle! Smallest exterior angle \\(= x = 40^\\circ\\).<br>3. Largest interior angle \\(= 180^\\circ - 40^\\circ = 140^\\circ\\)."
+            },
+            {
+                id: 10,
+                topic: "Regular Nonagon Intersecting Diagonals Angle Deduction",
+                calculator: false,
+                tag: "Non-Calculator",
+                marks: 1,
+                text: "\\(A, B, C, D\\) are four consecutive vertices of a regular 9-sided polygon (nonagon). Diagonals \\(AC\\) and \\(BD\\) intersect at point \\(X\\). Calculate the acute angle \\(\\angle AXB\\).",
+                svgKey: "q10",
+                rawOptions: [
+                    { val: "\\(40^\\circ\\)", isCorrect: true },
+                    { val: "\\(30^\\circ\\)", isCorrect: false },
+                    { val: "\\(45^\\circ\\)", isCorrect: false },
+                    { val: "\\(50^\\circ\\)", isCorrect: false }
+                ],
+                tip: "1. Interior angle of regular nonagon \\(= \\frac{(9-2) \\times 180^\\circ}{9} = 140^\\circ\\).<br>2. Each side of nonagon subtends an angle of \\(\\frac{360^\\circ}{9} = 40^\\circ\\) at the circumcentre.<br>3. In \\(\\triangle ABC\\), \\(AB = BC \\implies \\angle BAC = \\angle BCA = \\frac{180^\\circ - 140^\\circ}{2} = 20^\\circ\\).<br>4. Quad \\(ABCD\\) is an isosceles trapezium with \\(\\angle CAD = 20^\\circ\\).<br>5. In \\(\\triangle AXB\\), \\(\\angle BAX = 20^\\circ\\) and \\(\\angle ABX = 140^\\circ - 20^\\circ = 120^\\circ\\).<br>6. \\(\\angle AXB = 180^\\circ - (20^\\circ + 120^\\circ) = 40^\\circ\\)."
+            }
+        ];
+
+        let timerInterval = null;
+        let timeRemaining = 900; // 15 minutes = 900 seconds
+        let hasSubmitted = false;
+        let answers = Array(questions.length).fill(null);
+        let flaggedQuestions = Array(questions.length).fill(false);
+        let examStartTime = null;
+        let examEndTime = null;
+
+        const timerBox = document.getElementById("timer-box");
+        const timerText = document.getElementById("timer-text");
+        const timerIcon = document.getElementById("timer-icon");
+        const answeredBadge = document.getElementById("answered-badge");
+        const examProgressBar = document.getElementById("exam-progress-bar");
+        const navigatorGrid = document.getElementById("navigator-grid");
+        const toggleBoundariesBtn = document.getElementById("toggle-boundaries-btn");
+        const boundariesTable = document.getElementById("boundaries-table");
+        const boundariesIcon = document.getElementById("boundaries-icon");
+        const questionsListContainer = document.getElementById("questions-list-container");
+        const submitActionBanner = document.getElementById("submit-action-banner");
+        const submitExamBtn = document.getElementById("submit-exam-btn");
+        const resultsScreen = document.getElementById("results-screen");
+        const retakeTestBtn = document.getElementById("retake-test-btn");
+        const confirmationModal = document.getElementById("confirmation-modal");
+        const modalCancelBtn = document.getElementById("modal-cancel-btn");
+        const modalConfirmBtn = document.getElementById("modal-confirm-btn");
+
+        function shuffleAndPrepareQuestions() {
+            const keys = ["A", "B", "C", "D"];
+            questions.forEach(q => {
+                let shuffled = [...q.rawOptions];
+                for (let i = shuffled.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+                }
+                q.options = [];
+                shuffled.forEach((opt, idx) => {
+                    const currentKey = keys[idx];
+                    q.options.push({
+                        key: currentKey,
+                        val: opt.val
+                    });
+                    if (opt.isCorrect) {
+                        q.correct = currentKey;
+                    }
+                });
+            });
+        }
+
+        function triggerMathTypeset() {
+            if (window.MathJax && window.MathJax.typesetPromise) {
+                window.MathJax.typesetPromise().catch((err) => console.log("MathJax error:", err));
+            }
+        }
+
+        // Official Grade Boundaries Mapping:
+        // <15%=U, 15-20%=1, 20-30%=2, 30-40%=3, 40-50%=4, 50-55%=5, 55-65%=6, 65-75%=7, 75-80%=8, >80%=9
+        function mapPercentageToGrade(pct) {
+            if (pct < 15) return { grade: "U", badgeClass: "from-slate-700 to-slate-800 border-slate-600" };
+            if (pct < 20) return { grade: "1", badgeClass: "from-red-600 to-rose-700 border-red-500" };
+            if (pct < 30) return { grade: "2", badgeClass: "from-orange-600 to-amber-700 border-orange-500" };
+            if (pct < 40) return { grade: "3", badgeClass: "from-amber-600 to-yellow-600 border-amber-500" };
+            if (pct < 50) return { grade: "4", badgeClass: "from-emerald-600 to-teal-600 border-emerald-500" };
+            if (pct < 55) return { grade: "5", badgeClass: "from-emerald-700 to-green-700 border-emerald-600" };
+            if (pct < 65) return { grade: "6", badgeClass: "from-teal-600 to-cyan-700 border-teal-500" };
+            if (pct < 75) return { grade: "7", badgeClass: "from-blue-600 to-indigo-700 border-blue-500" };
+            if (pct < 80) return { grade: "8", badgeClass: "from-indigo-600 to-violet-700 border-indigo-500" };
+            return { grade: "9", badgeClass: "from-purple-600 to-fuchsia-700 border-purple-500" };
+        }
+
+        function startCountdown() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeRemaining--;
+                if (timeRemaining <= 0) {
+                    timeRemaining = 0;
+                    clearInterval(timerInterval);
+                    calculateGradesAndDisplay();
+                }
+
+                const mins = Math.floor(timeRemaining / 60);
+                const secs = timeRemaining % 60;
+                timerText.textContent = `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+
+                if (timeRemaining <= 60 && !hasSubmitted) {
+                    timerBox.className = "flex items-center space-x-2 bg-red-900/80 border border-red-500 px-4 py-2 rounded-xl transition-all duration-300 animate-pulse";
+                    timerText.className = "font-mono font-bold text-sm md:text-lg text-red-200";
+                    timerIcon.className = "fa-regular fa-clock text-red-300 text-sm md:text-lg";
+                }
+            }, 1000);
+        }
+
+        function initializeNavigator() {
+            navigatorGrid.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const btn = document.createElement("button");
+                btn.id = `nav-btn-${idx}`;
+                btn.type = "button";
+                btn.onclick = () => scrollToQuestion(idx);
+                btn.className = "w-full py-2 rounded-xl font-extrabold text-xs transition-all border flex flex-col items-center justify-center bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200";
+                btn.innerHTML = `<span>Q${q.id}</span>`;
+                navigatorGrid.appendChild(btn);
+            });
+            updateNavigatorStyles();
+        }
+
+        function scrollToQuestion(questionIdx) {
+            const card = document.getElementById(`question-card-${questionIdx}`);
+            if (card) {
+                card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        function renderAllQuestions() {
+            questionsListContainer.innerHTML = "";
+            questions.forEach((q, idx) => {
+                const card = document.createElement("div");
+                card.id = `question-card-${idx}`;
+                card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300";
+
+                const calcBadge = q.calculator 
+                    ? `<span class="bg-blue-50 text-blue-700 border border-blue-200 font-extrabold text-[10px] px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-calculator text-[10px]"></i> Calculator</span>`
+                    : `<span class="bg-amber-50 text-amber-700 border border-amber-200 font-extrabold text-[10px] px-2.5 py-1 rounded-lg flex items-center gap-1"><i class="fa-solid fa-ban text-[10px]"></i> Non-Calculator</span>`;
+
+                card.innerHTML = `
+                    <div class="bg-slate-50 px-6 py-4 border-b border-slate-200 flex flex-wrap justify-between items-center gap-2">
+                        <div class="flex items-center space-x-2">
+                            <span class="bg-slate-800 text-white font-black text-xs px-2.5 py-1 rounded-lg">QUESTION ${q.id} OF 10</span>
+                            ${calcBadge}
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">1 Mark</span>
+                            <button type="button" onclick="toggleFlag(${idx})" class="text-slate-400 hover:text-amber-500 transition-colors flex items-center gap-1.5 text-xs font-bold">
+                                <i class="${flaggedQuestions[idx] ? 'fa-solid text-amber-500' : 'fa-regular'} fa-flag text-xs" id="flag-icon-${idx}"></i> 
+                                <span id="flag-text-${idx}" class="${flaggedQuestions[idx] ? 'text-amber-500' : ''}">${flaggedQuestions[idx] ? 'Flagged' : 'Flag Question'}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:p-8 space-y-6">
+                        <!-- SVG Diagram Container -->
+                        <div class="my-2">
+                            ${svgDiagrams[q.svgKey] || ''}
+                        </div>
+
+                        <!-- Full-width single straight-line question box -->
+                        <div class="w-full custom-scrollbar overflow-x-auto">
+                            <div class="straight-line-question bg-emerald-50/80 border border-emerald-200/80 p-3.5 px-4 rounded-xl text-emerald-950 font-semibold text-sm md:text-base shadow-xs">
+                                ${q.text}
+                            </div>
+                        </div>
+
+                        <!-- Multiple Choice Options Container -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="options-container-${idx}">
+                            <!-- Populated dynamically -->
+                        </div>
+
+                        <!-- Worked Solution Box (Visible after submission) -->
+                        <div id="worked-solution-${idx}" class="hidden bg-emerald-50/50 rounded-xl p-4 border border-emerald-100/60 flex gap-2.5 text-xs text-slate-700 font-medium">
+                            <span class="text-emerald-600 text-lg"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <div>
+                                <h5 class="font-bold text-emerald-900 uppercase tracking-wide mb-0.5 text-[10px]">Examiner Strategy & Worked Solution:</h5>
+                                <p class="leading-relaxed">${q.tip}</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                questionsListContainer.appendChild(card);
+                renderQuestionOptions(idx);
+            });
+
+            updateGlobalProgress();
+            triggerMathTypeset();
+        }
+
+        function renderQuestionOptions(questionIdx) {
+            const container = document.getElementById(`options-container-${questionIdx}`);
+            if (!container) return;
+            container.innerHTML = "";
+
+            const q = questions[questionIdx];
+            const selectedKey = answers[questionIdx];
+
+            q.options.forEach(opt => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.disabled = hasSubmitted;
+
+                let baseClasses = "w-full p-4 rounded-xl border text-left font-medium transition-all flex items-center justify-between group ";
+
+                if (!hasSubmitted) {
+                    if (selectedKey === opt.key) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-900 font-bold";
+                    } else {
+                        baseClasses += "bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50";
+                    }
+                } else {
+                    if (opt.key === q.correct) {
+                        baseClasses += "bg-emerald-50 border-emerald-500 text-emerald-900 font-bold ring-2 ring-emerald-500/20";
+                    } else if (selectedKey === opt.key && selectedKey !== q.correct) {
+                        baseClasses += "bg-rose-50 border-rose-500 text-rose-900 font-bold";
+                    } else {
+                        baseClasses += "bg-slate-50 border-slate-200 text-slate-400 opacity-60";
+                    }
+                }
+
+                btn.className = baseClasses;
+                btn.onclick = () => selectOption(questionIdx, opt.key);
+
+                let badgeClass = "w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 ";
+                if (!hasSubmitted) {
+                    badgeClass += selectedKey === opt.key ? "bg-emerald-500 text-white" : "bg-slate-100 text-slate-500 group-hover:bg-slate-200";
+                } else {
+                    if (opt.key === q.correct) {
+                        badgeClass += "bg-emerald-500 text-white";
+                    } else if (selectedKey === opt.key && selectedKey !== q.correct) {
+                        badgeClass += "bg-rose-500 text-white";
+                    } else {
+                        badgeClass += "bg-slate-200 text-slate-400";
+                    }
+                }
+
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="${badgeClass}">${opt.key}</span>
+                        <span class="text-sm md:text-base">${opt.val}</span>
+                    </div>
+                    ${hasSubmitted && opt.key === q.correct ? '<i class="fa-solid fa-circle-check text-emerald-600 text-lg"></i>' : ''}
+                    ${hasSubmitted && selectedKey === opt.key && selectedKey !== q.correct ? '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg"></i>' : ''}
+                `;
+
+                container.appendChild(btn);
+            });
+        }
+
+        function selectOption(questionIdx, key) {
+            if (hasSubmitted) return;
+            answers[questionIdx] = key;
+            renderQuestionOptions(questionIdx);
+            updateNavigatorStyles();
+            updateGlobalProgress();
+            triggerMathTypeset();
+        }
+
+        function toggleFlag(questionIdx) {
+            flaggedQuestions[questionIdx] = !flaggedQuestions[questionIdx];
+            
+            const flagIcon = document.getElementById(`flag-icon-${questionIdx}`);
+            const flagText = document.getElementById(`flag-text-${questionIdx}`);
+
+            if (flaggedQuestions[questionIdx]) {
+                flagIcon.className = "fa-solid fa-flag text-amber-500 text-xs";
+                flagText.className = "text-amber-500";
+                flagText.textContent = "Flagged";
+            } else {
+                flagIcon.className = "fa-regular fa-flag text-xs";
+                flagText.className = "";
+                flagText.textContent = "Flag Question";
+            }
+
+            updateNavigatorStyles();
+        }
+
+        function updateGlobalProgress() {
+            const answeredCount = answers.filter(a => a !== null).length;
+            answeredBadge.textContent = `${answeredCount} / ${questions.length} Done`;
+            const pct = (answeredCount / questions.length) * 100;
+            examProgressBar.style.width = `${pct}%`;
+        }
+
+        function updateNavigatorStyles() {
+            if (hasSubmitted) return;
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const isAnswered = answers[idx] !== null;
+                const isFlagged = flaggedQuestions[idx];
+
+                let btnClass = "w-full py-2 rounded-xl font-extrabold text-xs transition-all border flex flex-col items-center justify-center ";
+
+                if (isFlagged) {
+                    btnClass += "bg-amber-400 border-amber-500 text-slate-900";
+                } else if (isAnswered) {
+                    btnClass += "bg-emerald-600 border-emerald-700 text-white";
+                } else {
+                    btnClass += "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200";
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        function calculateGradesAndDisplay() {
+            clearInterval(timerInterval);
+            examEndTime = new Date();
+            hasSubmitted = true;
+            
+            let totalMarksEarned = 0;
+            let questionsCorrectCount = 0;
+
+            const subtopics = {
+                noncalc: { earned: 0, max: 0 },
+                calc: { earned: 0, max: 0 }
+            };
+
+            questions.forEach((q, idx) => {
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                if (isCorrect) {
+                    totalMarksEarned += 1;
+                    questionsCorrectCount++;
+                }
+
+                if (!q.calculator) {
+                    if (isCorrect) subtopics.noncalc.earned += 1;
+                    subtopics.noncalc.max += 1;
+                } else {
+                    if (isCorrect) subtopics.calc.earned += 1;
+                    subtopics.calc.max += 1;
+                }
+            });
+
+            const totalMaxMarks = questions.length;
+            const percentage = Math.round((totalMarksEarned / totalMaxMarks) * 100);
+            const performanceDetails = mapPercentageToGrade(percentage);
+
+            const timeDiffSecs = Math.round((examEndTime - examStartTime) / 1000);
+            const minutesTaken = Math.floor(timeDiffSecs / 60);
+            const secondsTaken = timeDiffSecs % 60;
+            const timeTakenStr = `${minutesTaken}m ${secondsTaken}s`;
+
+            // Display results details
+            document.getElementById("final-marks-display").textContent = `${totalMarksEarned}/${totalMaxMarks}`;
+            document.getElementById("final-percentage-display").textContent = `${percentage}%`;
+            
+            const gradeBadge = document.getElementById("grade-badge");
+            gradeBadge.textContent = `GRADE ${performanceDetails.grade}`;
+            gradeBadge.className = `px-5 py-1.5 bg-gradient-to-r ${performanceDetails.badgeClass} text-white font-black text-xl rounded-xl shadow-md flex items-center justify-center min-w-[100px] tracking-wide border`;
+
+            document.getElementById("cert-exam-date").textContent = new Date().toLocaleDateString('en-GB', {
+                day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById("stat-correct-count").textContent = `${questionsCorrectCount} / ${questions.length}`;
+            document.getElementById("stat-time-taken").textContent = timeTakenStr;
+
+            const noncalcPct = subtopics.noncalc.max > 0 ? Math.round((subtopics.noncalc.earned / subtopics.noncalc.max) * 100) : 0;
+            const calcPct = subtopics.calc.max > 0 ? Math.round((subtopics.calc.earned / subtopics.calc.max) * 100) : 0;
+            document.getElementById("stat-sub-noncalc").textContent = `${noncalcPct}%`;
+            document.getElementById("stat-sub-calc").textContent = `${calcPct}%`;
+
+            // Compile qualitative examiner feedback
+            compileExaminerReport(percentage, performanceDetails.grade, subtopics);
+
+            // Hide action submit bar and show results
+            submitActionBanner.classList.add("hidden");
+            resultsScreen.classList.remove("hidden");
+
+            // Redraw options inside the inline questions list to show correct/incorrect markers and worked solutions
+            questions.forEach((_, idx) => {
+                renderQuestionOptions(idx);
+                document.getElementById(`worked-solution-${idx}`).classList.remove("hidden");
+            });
+
+            // Adjust navigation grid items
+            updateNavigatorStylesForResults();
+
+            // Trigger MathJax re-typesetting for final solutions view
+            triggerMathTypeset();
+
+            // Auto scroll to results overview card smoothly
+            resultsScreen.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function compileExaminerReport(percentage, grade, subtopics) {
+            const summaryTextElement = document.getElementById("examiner-summary-text");
+            const strengthsList = document.getElementById("examiner-strengths-list");
+            const improvementsList = document.getElementById("examiner-improvements-list");
+
+            strengthsList.innerHTML = "";
+            improvementsList.innerHTML = "";
+
+            let summary = "";
+            let strengths = [];
+            let improvements = [];
+
+            if (grade === "9") {
+                summary = `Outstanding performance! Scoring ${percentage}% demonstrates top-tier mastery in interior and exterior polygon formulas, tessellation around a point, combined polygon angles, and multi-step diagonal geometry.`;
+            } else if (["8", "7"].includes(grade)) {
+                summary = `Excellent result! Achieving Grade ${grade} reflects strong geometric problem-solving in polygon angle sums, exterior angle ratios, and algebraic pentagon/hexagon equations.`;
+            } else if (["6", "5"].includes(grade)) {
+                summary = `A solid pass! Achieving Grade ${grade} demonstrates good core knowledge of standard polygon formulas ($n-2 \\times 180^\circ$ and $360/n$), though tessellation around a point and diagonal isosceles reasoning require extra practice.`;
+            } else if (grade === "4") {
+                summary = `You achieved a Grade 4 pass! You can solve basic single-step interior/exterior angle problems, but struggle when combining regular polygons or solving algebraic polygon equations.`;
+            } else if (["3", "2", "1"].includes(grade)) {
+                summary = `Your result indicates key gaps in polygon angle properties. Focus on mastering core formulas: interior sum $= (n-2) \\times 180^\circ$ and exterior angle sum $= 360^\circ$.`;
+            } else {
+                summary = `You found this Higher Tier paper challenging. Review basic geometric rules including interior angle sums for triangles ($180^\circ$) and quadrilaterals ($360^\circ$) before advancing to regular $n$-gon formulas.`;
+            }
+
+            const noncalcPct = subtopics.noncalc.max > 0 ? (subtopics.noncalc.earned / subtopics.noncalc.max) * 100 : 0;
+            const calcPct = subtopics.calc.max > 0 ? (subtopics.calc.earned / subtopics.calc.max) * 100 : 0;
+
+            if (noncalcPct >= 60) {
+                strengths.push("<strong>Non-Calculator Algebraic Precision:</strong> Excellent ability to form and solve linear equations for irregular polygon interior/exterior angle sums.");
+            }
+            if (calcPct >= 75) {
+                strengths.push("<strong>Multi-Polygon & Tessellation Geometry:</strong> High accuracy when calculating angles where multiple regular polygons meet at a point without gaps.");
+            }
+            if (noncalcPct === 100 && calcPct === 100) {
+                strengths.push("<strong>Flawless Geometric Reasoning:</strong> Full marks on all 10 Higher Tier GCSE polygon problems!");
+            }
+
+            if (strengths.length === 0) {
+                strengths.push("<strong>Exam Completion:</strong> Successfully attempted all 10 questions under timed examination conditions.");
+            }
+
+            if (noncalcPct < 60) {
+                improvements.push("<strong>Interior vs Exterior Angle Formulas:</strong> Remember that interior sum $= (n-2) \\times 180^\circ$ while exterior sum is ALWAYS $360^\circ$ for any convex polygon.");
+            }
+            if (calcPct < 75) {
+                improvements.push("<strong>Tessellation around a Point:</strong> Angles meeting at a vertex must sum to exactly $360^\circ$. Use $360^\circ - (I_1 + I_2)$ to find missing angles.");
+            }
+            if (percentage < 60) {
+                improvements.push("<strong>Diagonals & Isosceles Triangles:</strong> Diagonals in regular polygons form isosceles triangles with equal side lengths; use base angles to deduce internal diagonal intersections.");
+            }
+
+            if (improvements.length === 0) {
+                improvements.push("<strong>Ready for A-Level Geometry & Trigonometry:</strong> Fantastic mastery! Ready for advanced circle theorems, vector geometry, and 3D trigonometry.");
+            }
+
+            summaryTextElement.innerHTML = summary;
+            strengths.forEach(s => {
+                const li = document.createElement("li");
+                li.innerHTML = s;
+                strengthsList.appendChild(li);
+            });
+            improvements.forEach(i => {
+                const li = document.createElement("li");
+                li.innerHTML = i;
+                improvementsList.appendChild(li);
+            });
+
+            triggerMathTypeset();
+        }
+
+        function updateNavigatorStylesForResults() {
+            questions.forEach((q, idx) => {
+                const btn = document.getElementById(`nav-btn-${idx}`);
+                if (!btn) return;
+
+                const ans = answers[idx];
+                const isCorrect = ans === q.correct;
+
+                let btnClass = "w-full py-2 rounded-xl font-extrabold text-[10px] transition-all border flex flex-col items-center justify-center gap-0.5 ";
+
+                if (isCorrect) {
+                    btnClass += "bg-emerald-500 border-emerald-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-check"></i> Correct</span>`;
+                } else {
+                    btnClass += "bg-red-500 border-red-600 text-white";
+                    btn.innerHTML = `<span>Q${q.id}</span><span class="text-[8px] font-bold"><i class="fa-solid fa-xmark"></i> Wrong</span>`;
+                }
+
+                btn.className = btnClass;
+            });
+        }
+
+        submitExamBtn.addEventListener("click", () => {
+            const answeredCount = answers.filter(a => a !== null).length;
+            const modalMessage = document.getElementById("modal-message");
+            if (answeredCount < questions.length) {
+                modalMessage.textContent = `You have only answered ${answeredCount} out of 10 questions. Are you sure you want to finalize your exam now?`;
+            } else {
+                modalMessage.textContent = "You have answered all 10 questions! Submitting now will finalize your grade according to official GCSE boundaries.";
+            }
+            confirmationModal.classList.remove("hidden");
+        });
+
+        modalCancelBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+        });
+
+        modalConfirmBtn.addEventListener("click", () => {
+            confirmationModal.classList.add("hidden");
+            calculateGradesAndDisplay();
+        });
+
+        toggleBoundariesBtn.addEventListener("click", () => {
+            boundariesTable.classList.toggle("hidden");
+            boundariesIcon.classList.toggle("rotate-180");
+        });
+
+        retakeTestBtn.addEventListener("click", () => {
+            answers = Array(questions.length).fill(null);
+            flaggedQuestions = Array(questions.length).fill(false);
+            timeRemaining = 900;
+            hasSubmitted = false;
+
+            resultsScreen.classList.add("hidden");
+            submitActionBanner.classList.remove("hidden");
+
+            timerBox.className = "flex items-center space-x-2 bg-slate-800 px-4 py-2 rounded-xl border border-slate-700 transition-all duration-300";
+            timerText.className = "font-mono font-bold text-sm md:text-lg text-emerald-400";
+            timerIcon.className = "fa-regular fa-clock text-emerald-400 text-sm md:text-lg";
+
+            examStartTime = new Date();
+            shuffleAndPrepareQuestions();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Initialization on window load
+        window.onload = function() {
+            examStartTime = new Date();
+            shuffleAndPrepareQuestions();
+            initializeNavigator();
+            renderAllQuestions();
+            startCountdown();
+            triggerMathTypeset();
+        };
+    </script>
+</body>
+</html>
